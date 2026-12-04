@@ -101,34 +101,34 @@ packages:
     dependency: "direct dev"
     description:
       name: dartvel_cli
-      sha256: "3f08395d8e9b8d23446cdf5f31333b5be0f81f6953d896702fc1420da43f4e5d"
+      sha256: d8cf2d5e30d47f6f92bf73bb5b24f8d618e5216aa73490e8321c961819bdf7ca
       url: "https://pub.dev"
     source: hosted
-    version: "3.47.25"
+    version: "3.47.26"
   dartvel_core:
     dependency: "direct main"
     description:
       name: dartvel_core
-      sha256: "9ebd58a1d4e4207353b6fac1d2e6c328e7123a13e833879706281ea9702ec123"
+      sha256: ff5916cf61d98cb17377ba7ac334536abd0225a602ef19414e2618b32e70b812
       url: "https://pub.dev"
     source: hosted
-    version: "3.47.25"
+    version: "3.47.26"
   dartvel_flutter:
     dependency: "direct main"
     description:
       name: dartvel_flutter
-      sha256: d40634c571d85a967b92ca1af9946bbce712bcf36bace9038780e77c646191c9
+      sha256: "5e6938d42dcda673e0706296651d2c88ddc32463b71c8046b0338bda1d36f1cb"
       url: "https://pub.dev"
     source: hosted
-    version: "3.47.25"
+    version: "3.47.26"
   dartvel_shelf:
     dependency: "direct main"
     description:
       name: dartvel_shelf
-      sha256: "76eb0178bc7f9fab82a3eeb941ffe1ea04cf2021c2f5dd5aaf13a03b9e2b2ae5"
+      sha256: "3dff5f56cb473b301c0c29a789ab8b046de25d38eb914d076e50e165e5776b10"
       url: "https://pub.dev"
     source: hosted
-    version: "3.47.25"
+    version: "3.47.26"
   dbus:
     dependency: transitive
     description:
@@ -500,10 +500,10 @@ packages:
     dependency: transitive
     description:
       name: shelf_static
-      sha256: "480504af9e5323899c5be26a4f6c2fc4437d50954d39842f0290f4ae733d57b4"
+      sha256: fe0820d26d78b824abb2d5bfdecf10606b586144c43b8304402c1c3fb1df62dd
       url: "https://pub.dev"
     source: hosted
-    version: "1.2.0"
+    version: "1.2.1"
   sky_engine:
     dependency: transitive
     description: flutter

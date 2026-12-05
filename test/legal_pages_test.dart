@@ -1,5 +1,5 @@
 // Privacy and terms say what Learn Acer keeps and who to ask, and every page's footer links to both.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learn_acer/components/ui.dart';
 import 'package:learn_acer/dartvel_client/dartvel_client.dart';

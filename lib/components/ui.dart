@@ -1,6 +1,6 @@
 // Learn Acer's look: an exercise book by day (paper, ink blue, a red margin
 // line) and a chalkboard by night. Shared pieces every page uses.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dartvel_client/dartvel_client.dart';
 

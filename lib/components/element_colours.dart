@@ -1,6 +1,6 @@
 // The periodic table's family colours: soft tints dark ink reads on (light),
 // muted chalk tones light text reads on (dark).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'ui.dart';
 

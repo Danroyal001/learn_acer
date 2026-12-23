@@ -52,7 +52,9 @@ flutter:
           style: italic
 
 dartvel:
-  org: com.danieleffiong
+  org: digital.sigmadev
+  app:
+    id: digital.sigmadev.learn_acer
   backendHost: 0.0.0.0
   backendPort: 3000
   devBackendHost: http://localhost:3000

@@ -55,9 +55,11 @@ Widget _exerciseBookSignIn(BuildContext context, {required DVAuthScreen screen, 
   final Widget book = open
       ? DVBox(
           DVBox.row(<Widget>[
-            Expanded(child: RuledPage(marginLeft: 56, minHeight: 640, children: <Widget>[LessonPage(signUp: signUp)])),
+            // Each page is its own group, so a screen reader (and the server-rendered page) reads the lesson,
+            // then the form, never a line of one and a line of the other.
+            Expanded(child: Semantics(container: true, child: RuledPage(marginLeft: 56, minHeight: 640, children: <Widget>[LessonPage(signUp: signUp)]))),
             // The spine: where the two pages meet.
-            Expanded(child: DVBox(formPage, DVModifier().border(Border(left: BorderSide(color: palette.rule, width: 2))))),
+            Expanded(child: Semantics(container: true, child: DVBox(formPage, DVModifier().border(Border(left: BorderSide(color: palette.rule, width: 2)))))),
           ], spacing: 0, crossAlign: DVCrossAlign.start),
           DVModifier()
               .maxWidth(1080)

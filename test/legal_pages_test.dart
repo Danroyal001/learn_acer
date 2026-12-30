@@ -1,6 +1,7 @@
 // Privacy and terms say what Learn Acer keeps and who to ask, and every page's footer links to both.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learn_acer/components/site_chrome.dart' show toolsPageLive;
 import 'package:learn_acer/components/ui.dart';
 import 'package:learn_acer/dartvel_client/dartvel_client.dart';
 
@@ -40,6 +41,10 @@ void main() {
     await show(tester, const SiteFooter());
     final Finder credit = find.text('© ${DateTime.now().year} SigmaDev Digital Ltd');
     expect(credit, findsOneWidget);
+    if (!toolsPageLive) {
+      expect(find.ancestor(of: credit, matching: find.byType(DVNavLink)), findsNothing);
+      return;
+    }
     final DVNavLink link = tester.widget<DVNavLink>(find.ancestor(of: credit, matching: find.byType(DVNavLink)));
     expect(link.externalUrl, 'https://learnacer.tools.sigmadev.digital');
     expect(link.target, DVLinkTarget.sameTab);

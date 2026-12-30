@@ -35,4 +35,21 @@ void main() {
     expect(find.text('Privacy'), findsOneWidget);
     expect(find.text('Terms of use'), findsOneWidget);
   });
+
+  testWidgets('the footer credits SigmaDev Digital Ltd with a same-tab link to the Learn Acer tools page', (WidgetTester tester) async {
+    await show(tester, const SiteFooter());
+    final Finder credit = find.text('© ${DateTime.now().year} SigmaDev Digital Ltd');
+    expect(credit, findsOneWidget);
+    final DVNavLink link = tester.widget<DVNavLink>(find.ancestor(of: credit, matching: find.byType(DVNavLink)));
+    expect(link.externalUrl, 'https://learnacer.tools.sigmadev.digital');
+    expect(link.target, DVLinkTarget.sameTab);
+    expect(link.semanticLabel, 'SigmaDev Digital Ltd: more apps');
+  });
+
+  testWidgets('privacy and terms name the company by its registered name', (WidgetTester tester) async {
+    await show(tester, const PrivacyScreen());
+    expect(find.textContaining('run by SigmaDev Digital Ltd (RC 10022687'), findsWidgets);
+    await show(tester, const TermsScreen());
+    expect(find.textContaining('run by SigmaDev Digital Ltd (RC 10022687'), findsWidgets);
+  });
 }

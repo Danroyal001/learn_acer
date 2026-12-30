@@ -118,6 +118,6 @@ Widget _calculatorKey(BuildContext context, {required String label, required Voi
   final String name = calculatorKeyNames[label] ?? label;
   return DVBox(
     DVText(label).modifier(DVModifier().fontFamily(textFont).fontSize(18).fontWeight(FontWeight.w600).color(primary ? palette.onAccent : palette.ink)),
-    DVModifier().backgroundColor(primary ? palette.accent : palette.accentSoft).rounded(10).height(52).centered().semanticLabel(name).tooltip(name).onTap(onTap),
+    DVModifier().backgroundColor(primary ? palette.accent : palette.accentSoft).rounded(10).height(52).align(Alignment.center).semanticLabel(name).tooltip(name).onTap(onTap),
   );
 }

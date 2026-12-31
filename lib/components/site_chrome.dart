@@ -65,7 +65,7 @@ Widget _siteHeader(BuildContext context) {
 
 /// Whether https://learnacer.tools.sigmadev.digital is up. While it is not, the
 /// copyright is plain text: no link goes live to a page that answers 404.
-const bool toolsPageLive = false;
+const bool toolsPageLive = true;
 
 @DVFunctionalWidget()
 Widget _siteFooter(BuildContext context) {

@@ -63,6 +63,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('each step number is a small red-pen ring, not a full-width band', (WidgetTester tester) async {
+    await open(tester, DVRoutes.index, size: const Size(1366, 9000));
+    for (final int step in <int>[1, 2, 3]) {
+      final Size ring = tester.getSize(find.byKey(ValueKey<String>('step-ring-$step')));
+      expect(ring.width, lessThanOrEqualTo(64), reason: 'step $step ring is ${ring.width} wide');
+    }
+  });
+
   testWidgets('the main button goes to sign-up and comes back to classes', (WidgetTester tester) async {
     await open(tester, DVRoutes.index, size: const Size(1366, 9000));
     expect(signUpForClasses.path, '/sign-up?from=%2Fclasses');

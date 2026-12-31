@@ -36,6 +36,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/landing/
   fonts:
     - family: YoungSerif
       fonts:

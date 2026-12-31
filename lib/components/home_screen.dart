@@ -161,7 +161,9 @@ Widget _howStep(BuildContext context, {required int number, required String titl
   return Panel(
     spacing: Space.md,
     children: <Widget>[
-      Semantics(
+      // In a row, so the list does not stretch the ring across the panel.
+      DVBox.row(<Widget>[
+      KeyedSubtree(key: ValueKey<String>('step-ring-$number'), child: Semantics(
         label: 'Step $number',
         child: ExcludeSemantics(
           child: DVText('$number').modifier(DVModifier()
@@ -175,7 +177,8 @@ Widget _howStep(BuildContext context, {required int number, required String titl
               .rounded(24)
               .rotate(-8)),
         ),
-      ),
+      )),
+      ]),
       SectionTitle(title: title, level: 3, size: 20),
       BodyText(text: description, size: 16, muted: true),
       if (showCode) const CodeBoxes(code: sampleClassCode),

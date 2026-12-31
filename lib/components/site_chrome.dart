@@ -63,11 +63,28 @@ Widget _siteHeader(BuildContext context) {
   ], spacing: 0, modifier: DVModifier().backgroundColor(palette.surface).border(Border(bottom: BorderSide(color: palette.rule))).paddingSymmetric(horizontal: narrow ? Space.lg : Space.x2, vertical: Space.sm));
 }
 
+/// Whether https://learnacer.tools.sigmadev.digital is up. While it is not, the
+/// copyright is plain text: no link goes live to a page that answers 404.
+const bool toolsPageLive = true;
+
 @DVFunctionalWidget()
 Widget _siteFooter(BuildContext context) {
   final Palette palette = Palette.of(context);
   return DVBox.wrapLine(<Widget>[
     const BodyText(text: 'Learn Acer: learn with ease, at school or at home.', size: 14, muted: true),
+    if (!toolsPageLive)
+      BodyText(text: '© ${DateTime.now().year} SigmaDev Digital Ltd', size: 14, muted: true)
+    else
+      DVNavLink.external(
+        'https://learnacer.tools.sigmadev.digital',
+        target: DVLinkTarget.sameTab,
+        preview: DVLinkPreview.none,
+        semanticLabel: 'SigmaDev Digital Ltd: more apps',
+        padding: const EdgeInsets.symmetric(vertical: Space.md),
+        child: DVText('© ${DateTime.now().year} SigmaDev Digital Ltd').modifier(
+          DVModifier().fontFamily(textFont).fontSize(14).color(palette.muted).decoration(TextDecoration.underline).tooltip('SigmaDev Digital Ltd: more apps'),
+        ),
+      ),
     const OutLink(label: 'Element data: Wikipedia, CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/', tooltip: 'The licence of the element data', size: 14, muted: true),
     RouteLink(label: 'Privacy', to: DVRoutes.privacy, tooltip: 'What Learn Acer keeps about you', size: 14),
     RouteLink(label: 'Terms of use', to: DVRoutes.terms, tooltip: 'The terms of using Learn Acer', size: 14),

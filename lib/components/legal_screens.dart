@@ -9,7 +9,7 @@ import 'ui.dart';
 Widget _privacyScreen(BuildContext context) => const PageColumn(
       maxWidth: 760,
       children: <Widget>[
-        PageTitle(title: 'Privacy', lead: 'Last updated 24 November 2026. Learn Acer is run by SigmaDev Digital (business name BN 8969161, Nigeria). We keep what classes and quizzes need to work, and nothing else.'),
+        PageTitle(title: 'Privacy', lead: 'Last updated 24 November 2026. Learn Acer is run by SigmaDev Digital Ltd (RC 10022687, Nigeria). We keep what classes and quizzes need to work, and nothing else.'),
         SectionTitle(title: 'Without an account'),
         BodyText(text: 'The periodic table, the calculator and exam practice need no account. Practice scores are not saved. Like every website, our server sees your IP address when your browser asks for a page.'),
         SectionTitle(title: 'Your account'),
@@ -35,7 +35,7 @@ Widget _privacyScreen(BuildContext context) => const PageColumn(
 Widget _termsScreen(BuildContext context) => const PageColumn(
       maxWidth: 760,
       children: <Widget>[
-        PageTitle(title: 'Terms of use', lead: 'Last updated 24 November 2026. Learn Acer is run by SigmaDev Digital (business name BN 8969161, Nigeria). By using it you agree to these terms.'),
+        PageTitle(title: 'Terms of use', lead: 'Last updated 24 November 2026. Learn Acer is run by SigmaDev Digital Ltd (RC 10022687, Nigeria). By using it you agree to these terms.'),
         SectionTitle(title: 'Learning aid'),
         BodyText(text: 'Practice questions, grades and element data are there to help you learn. Check anything that matters, such as an exam answer, against your textbook or your teacher. Element data comes from Wikipedia under CC BY-SA 3.0.'),
         SectionTitle(title: 'Accounts and classes'),

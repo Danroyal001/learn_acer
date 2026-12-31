@@ -1,6 +1,7 @@
 // Privacy and terms say what Learn Acer keeps and who to ask, and every page's footer links to both.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learn_acer/components/site_chrome.dart' show toolsPageLive;
 import 'package:learn_acer/components/ui.dart';
 import 'package:learn_acer/dartvel_client/dartvel_client.dart';
 
@@ -34,5 +35,26 @@ void main() {
     await show(tester, const SiteFooter());
     expect(find.text('Privacy'), findsOneWidget);
     expect(find.text('Terms of use'), findsOneWidget);
+  });
+
+  testWidgets('the footer credits SigmaDev Digital Ltd with a same-tab link to the Learn Acer tools page', (WidgetTester tester) async {
+    await show(tester, const SiteFooter());
+    final Finder credit = find.text('© ${DateTime.now().year} SigmaDev Digital Ltd');
+    expect(credit, findsOneWidget);
+    if (!toolsPageLive) {
+      expect(find.ancestor(of: credit, matching: find.byType(DVNavLink)), findsNothing);
+      return;
+    }
+    final DVNavLink link = tester.widget<DVNavLink>(find.ancestor(of: credit, matching: find.byType(DVNavLink)));
+    expect(link.externalUrl, 'https://learnacer.tools.sigmadev.digital');
+    expect(link.target, DVLinkTarget.sameTab);
+    expect(link.semanticLabel, 'SigmaDev Digital Ltd: more apps');
+  });
+
+  testWidgets('privacy and terms name the company by its registered name', (WidgetTester tester) async {
+    await show(tester, const PrivacyScreen());
+    expect(find.textContaining('run by SigmaDev Digital Ltd (RC 10022687'), findsWidgets);
+    await show(tester, const TermsScreen());
+    expect(find.textContaining('run by SigmaDev Digital Ltd (RC 10022687'), findsWidgets);
   });
 }

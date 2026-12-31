@@ -44,7 +44,7 @@ const List<(String, String, LandingShot, String)> landingFeatures = <(String, St
   (
     'A scientific calculator',
     'Brackets, powers, roots, logs and trigonometry, in degrees or radians. Type a sum or tap the keys, and your last answers stay on the page.',
-    LandingShot('calculator', 540, 700, 'The calculator in Learn Acer: sin(30) + √(16) worked out to 4.5, above the keypad.'),
+    LandingShot('calculator', 540, 340, 'The calculator in Learn Acer: sin(30) + √(16) typed in degrees, with the answer 4.5 under it.'),
     'calculator',
   ),
 ];
